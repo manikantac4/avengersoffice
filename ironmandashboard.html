@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony Stark - Iron Man Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .left-column, .right-column {
+            background: #ffffff;
+        }
+
+        .profile-section {
+            margin-bottom: 40px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-right: 25px;
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .profile-info h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .profile-tag {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .biography {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .biography h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .biography p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .character-display {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .character-image {
+            width: 100%;
+            max-width: 350px;
+            height: 450px;
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            border-radius: 12px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+            background-image: url('ironman.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .character-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), rgba(44, 62, 80, 0.1));
+            border-radius: 12px;
+        }
+
+        .character-image-text {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .video-section h3 {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #e74c3c;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-color: #e74c3c;
+        }
+
+        .tech-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tech-icon {
+            width: 50px;
+            height: 50px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .tech-card h4 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .tech-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .powers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .power-item {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .power-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .power-item strong {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .power-item span {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .suits-section {
+            background: #f8f9fa;
+            padding: 50px 40px;
+            border-radius: 8px;
+        }
+
+        .suits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .suit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            overflow: hidden;
+        }
+
+        .suit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+        }
+
+        .suit-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .suit-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), rgba(44, 62, 80, 0.1));
+        }
+
+        .suit-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .suit-card h4 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .suit-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .suit-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-destroyed {
+            background: #fee;
+            color: #c0392b;
+        }
+
+        .status-active {
+            background: #eaf7ea;
+            color: #27ae60;
+        }
+
+        .status-museum {
+            background: #fff3cd;
+            color: #f39c12;
+        }
+
+        .gallery-section {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 50px;
+        }
+
+        .gallery-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .gallery-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 600%;
+        }
+
+        .gallery-slide {
+            width: calc(100% / 6);
+            flex-shrink: 0;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.2), rgba(44, 62, 80, 0.2));
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: #e74c3c;
+            transform: scale(1.2);
+        }
+
+        .gallery-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .gallery-arrows:hover {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .gallery-prev {
+            left: 20px;
+        }
+
+        .gallery-next {
+            right: 20px;
+        }
+
+        .achievements-section {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .achievement-item {
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            background: #f8fff8;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            background: #f0fff0;
+            transform: translateX(5px);
+        }
+
+        .achievement-item h4 {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .achievement-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .sacrifice-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .sacrifice-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .sacrifice-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #ecf0f1;
+        }
+
+        .sacrifice-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: #bdc3c7;
+        }
+
+        .final-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #f39c12;
+            margin-top: 30px;
+        }
+
+        footer {
+            background: #34495e;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            border-radius: 8px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .suits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-arrows {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Tony Stark</h1>
+                <p class="subtitle">Genius, Billionaire, Playboy, Philanthropist</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <div class="profile-avatar">TS</div>
+                        <div class="profile-info">
+                            <h2>Iron Man</h2>
+                            <div class="profile-tag">STARK INDUSTRIES CEO</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="biography">
+                    <h3>Biography</h3>
+                    <p>
+                        Anthony Edward "Tony" Stark is a brilliant inventor, engineer, and the armored superhero known as Iron Man. Born to weapons manufacturer Howard Stark, Tony inherited Stark Industries and transformed it from a weapons company into a clean energy and technology corporation.
+                    </p>
+                    <p>
+                        After being captured by terrorists and forced to build weapons, Tony instead created the first Iron Man suit to escape. This experience fundamentally changed his perspective on life and war, leading him to become a force for peace and justice as Iron Man.
+                    </p>
+                    <p>
+                        Tony's genius-level intellect, combined with his vast resources, makes him one of the most formidable members of the Avengers. Despite his sometimes arrogant exterior, Tony Stark has proven himself to be a true hero, willing to sacrifice everything for the greater good.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <div class="character-display">
+                    <div class="character-image">
+                        
+                    </div>
+                </div>
+
+                <div class="video-section">
+                    <h3>Featured Video</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/FAu3CcqCI8w" title="Iron Man Video" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technologies Section -->
+        <section class="section">
+            <h2 class="section-title">Core Technologies</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon">⚡</div>
+                        <h4>Arc Reactor</h4>
+                    </div>
+                    <p>Revolutionary clean energy source generating more power than a nuclear plant. Originally designed to prevent shrapnel from reaching Stark's heart, it now powers all his technological innovations.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon">🎯</div>
+                        <h4>Repulsor Technology</h4>
+                    </div>
+                    <p>Advanced charged particle beam technology used for both flight stabilization and as powerful energy weapons capable of destroying heavy military equipment.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon">🤖</div>
+                        <h4>FRIDAY AI System</h4>
+                    </div>
+                    <p>Sophisticated artificial intelligence assistant that manages suit operations, analyzes tactical situations, and coordinates Stark Industries business operations.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon">⚔️</div>
+                        <h4>Nanotechnology</h4>
+                    </div>
+                    <p>Bleeding Edge armor technology allowing the suit to reshape into any configuration instantly, providing unlimited tactical adaptability in combat situations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Powers Section -->
+        <section class="section">
+            <h2 class="section-title">Powers & Abilities</h2>
+            <div class="powers-grid">
+                <div class="power-item">
+                    <strong>Genius-Level Intellect</strong>
+                    <span>One of Earth's smartest individuals with expertise in multiple scientific fields</span>
+                </div>
+                <div class="power-item">
+                    <strong>Master Engineer</strong>
+                    <span>Capable of building advanced technology from basic materials under extreme conditions</span>
+                </div>
+                <div class="power-item">
+                    <strong>Business Leadership</strong>
+                    <span>Successfully transformed and manages Stark Industries as a multi-billion dollar corporation</span>
+                </div>
+                <div class="power-item">
+                    <strong>Strategic Planning</strong>
+                    <span>Exceptional tactical and strategic planning abilities in both business and combat scenarios</span>
+                </div>
+                <div class="power-item">
+                    <strong>Powered Armor Systems</strong>
+                    <span>Multiple armor suits providing superhuman strength, flight capabilities, and advanced weaponry</span>
+                </div>
+                <div class="power-item">
+                    <strong>Energy Projection</strong>
+                    <span>Advanced repulsor technology for both offensive and defensive applications</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suits Section -->
+        <section class="suits-section">
+            <h2 class="section-title">Iron Man Armor Collection</h2>
+            <div class="suits-grid">
+                <div class="suit-card">
+                    <div class="suit-image" style="background-image: url('mark1.jpg');">
+                        <div class="suit-number">MK I</div>
+                    </div>
+                    <h4>Mark I - Original</h4>
+                    <p>The first Iron Man suit built in captivity with limited resources. Featured basic flight capabilities and crude repulsors.</p>
+                    <span class="suit-status status-destroyed">Destroyed</span>
+                </div>
+                <div class="suit-card">
+                    <div class="suit-image" style="background-image: url('mark3.jpg');">
+                        <div class="suit-number">MK III</div>
+                    </div>
+                    <h4>Mark III - Combat</h4>
+                    <p>Gold-titanium alloy construction with advanced weapons systems and improved durability for extended combat operations.</p>
+                    <span class="suit-status status-museum">Museum Display</span>
+                </div>
+                <div class="suit-card">
+                    <div class="suit-image" style="background-image: url('mark 7.jpg');">
+                        <div class="suit-number">MK VII</div>
+                    </div>
+                    <h4>Mark VII - Avenger</h4>
+                    <p>Battle of New York armor featuring automatic assembly technology and enhanced combat systems for team operations.</p>
+                    <span class="suit-status status-destroyed">Destroyed</span>
+                </div>
+                <div class="suit-card">
+                    <div class="suit-image" style="background-image: url('mark 50.webp');">
+                        <div class="suit-number">MK 50</div>
+                    </div>
+                    <h4>Mark 50 - Bleeding Edge</h4>
+                    <p>Revolutionary nanotechnology suit capable of infinite configurations and instant adaptation to any combat scenario.</p>
+                    <span class="suit-status status-destroyed">Ultimate Sacrifice</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h2 class="section-title">Iron Man Gallery</h2>
+            <div class="gallery-slider">
+                <div class="gallery-container" id="galleryContainer">
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman1.webp');">
+                            <div class="gallery-caption">Classic Iron Man Pose</div>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman2.webp');">
+                            <div class="gallery-caption">Battle Ready Armor</div>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman3.avif');">
+                            <div class="gallery-caption">Flight Configuration</div>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman4.avif');">
+                            <div class="gallery-caption">Workshop Scene</div>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman5.jpg');">
+                            <div class="gallery-caption">Avengers Assembly</div>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <div class="gallery-image" style="background-image: url('ironman6.jpg');">
+                            <div class="gallery-caption">Final Battle</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="gallery-arrows gallery-prev" onclick="previousSlide()">‹</button>
+                <button class="gallery-arrows gallery-next" onclick="nextSlide()">›</button>
+            </div>
+            <div class="gallery-nav" id="galleryNav"></div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="section">
+            <div class="achievements-section">
+                <h2 class="section-title">Major Achievements</h2>
+                <div class="achievement-item">
+                    <h4>Founding Member of the Avengers</h4>
+                    <p>Co-founded Earth's Mightiest Heroes initiative to protect the world from extraordinary threats that no single hero could handle alone.</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Clean Energy Revolution</h4>
+                    <p>Successfully transformed Stark Industries from weapons manufacturing into a leading sustainable technology and clean energy corporation.</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Advanced AI Development</h4>
+                    <p>Created groundbreaking artificial intelligence systems including JARVIS and FRIDAY, revolutionizing human-computer interaction.</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Mentorship Program</h4>
+                    <p>Guided and trained the next generation of heroes, most notably Peter Parker (Spider-Man), ensuring continuity of heroic legacy.</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Global Security Innovation</h4>
+                    <p>Developed advanced defensive technologies and protocols that have been adopted worldwide for protecting civilian populations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sacrifice Section -->
+        <section class="sacrifice-section">
+            <div class="sacrifice-content">
+                <h2 class="section-title" style="color: white;">The Ultimate Sacrifice</h2>
+                <p class="sacrifice-quote">"I am Iron Man. The suit and I are one."</p>
+                <p class="sacrifice-text">
+                    His transformation from a self-centered weapons manufacturer to the man who saved the universe represents one of the most compelling redemption arcs in modern heroic literature. Tony Stark proved that anyone can change, and that with great power comes the responsibility to protect those who cannot protect themselves.
+                </p>
+                <p class="final-quote">"And I... am... Iron Man."</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Stark Industries | Legacy of Innovation and Heroism</p>
+            <p>"Part of the journey is the end." - Tony Stark</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        // Initialize gallery navigation dots
+        function initGallery() {
+            const galleryNav = document.getElementById('galleryNav');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'gallery-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                galleryNav.appendChild(dot);
+            }
+        }
+
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            const container = document.getElementById('galleryContainer');
+            const translateX = -slideIndex * (100 / totalSlides);
+            container.style.transform = `translateX(${translateX}%)`;
+            
+            // Update active dot
+            document.querySelectorAll('.gallery-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === slideIndex);
+            });
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        }
+
+        // Previous slide
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(currentSlide);
+        }
+
+        // Auto-advance slides every 4 seconds
+        function autoAdvance() {
+            nextSlide();
+        }
+
+        // Initialize gallery when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initGallery();
+            // Start auto-advance
+            setInterval(autoAdvance, 4000);
+        });
+
+        // Pause auto-advance when hovering over gallery
+        document.querySelector('.gallery-slider').addEventListener('mouseenter', function() {
+            clearInterval(autoAdvanceInterval);
+        });
+
+        document.querySelector('.gallery-slider').addEventListener('mouseleave', function() {
+            autoAdvanceInterval = setInterval(autoAdvance, 4000);
+        });
+
+        let autoAdvanceInterval = null;
+        document.addEventListener('DOMContentLoaded', function() {
+            initGallery();
+            autoAdvanceInterval = setInterval(autoAdvance, 4000);
+        });
+    </script>
+</body>
+</html>
+                   

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain America - Professional Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        /* Header Design - Similar to Tony Stark */
+        .header-section {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('captainamerica.webp') repeat;
+            animation: starfield 20s linear infinite;
+        }
+
+        @keyframes starfield {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: #ecf0f1;
+            padding: 0;
+            border-bottom: 3px solid #3498db;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            border-right: 1px solid #bdc3c7;
+        }
+
+        nav li:last-child {
+            border-right: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 20px 30px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Left Sidebar */
+        .left-sidebar {
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 30px 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: #27ae60;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Stats Cards in Sidebar */
+        .quick-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .quick-stats h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px;
+            background: #fdfdfd;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .content-title {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .content-subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Biography Section */
+        .bio-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #3498db;
+        }
+
+        .bio-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Abilities Grid */
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .ability-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid #e74c3c;
+            transition: all 0.3s ease;
+        }
+
+        .ability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .ability-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .ability-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .ability-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            background: #f8f9fa;
+            border-left: 1px solid #dee2e6;
+            padding: 30px 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '🛡️';
+            font-size: 6rem;
+            position: absolute;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Timeline */
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .timeline h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 20px;
+            border-left: 2px solid #3498db;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 0.9rem;
+        }
+
+        .timeline-event {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .quote-section::before,
+        .quote-section::after {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .quote-section::before {
+            left: 20px;
+            top: 10px;
+        }
+
+        .quote-section::after {
+            right: 20px;
+            bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .left-sidebar,
+            .right-sidebar {
+                background: white;
+                border: none;
+                border-radius: 15px;
+                margin: 0 20px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                border-right: none;
+                border-bottom: 1px solid #bdc3c7;
+            }
+            
+            .abilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header-section">
+            <div class="header-content">
+                <h1 class="main-title">Steve Rogers</h1>
+                <p class="subtitle">Super Soldier, First Avenger, Symbol of Hope</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="#home">Overview</a></li>
+                    <li><a href="#biography">Biography</a></li>
+                    <li><a href="#abilities">Abilities</a></li>
+                    <li><a href="#missions">Missions</a></li>
+                    <li><a href="#team">Avengers</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Dashboard Container -->
+        <div class="dashboard-container">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar">
+                <div class="profile-card">
+                    <div class="profile-avatar">🇺🇸</div>
+                    <div class="profile-name">Captain America</div>
+                    <div class="profile-title">The First Avenger</div>
+                    <span class="status-badge">Active Duty</span>
+                </div>
+
+                <div class="quick-stats">
+                    <h3>Quick Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Service Years</span>
+                        <span class="stat-value">80+</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Missions Completed</span>
+                        <span class="stat-value">200+</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Team Affiliations</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Leadership Level</span>
+                        <span class="stat-value">Maximum</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="content-header">
+                    <h2 class="content-title">Captain America</h2>
+                    <p class="content-subtitle">Strategic Overview & Biography</p>
+                </div>
+
+                <!-- Biography Section -->
+                <section class="bio-section">
+                    <h3 style="color: #e74c3c; margin-bottom: 20px; font-size: 1.4rem;">🦸‍♂️ Biography</h3>
+                    
+                    <div class="bio-text">
+                        Steven Grant "Steve" Rogers was born on July 4, 1918, in Brooklyn, New York. Despite being physically frail and suffering from numerous health problems, Steve possessed an unwavering moral compass and indomitable spirit that would eventually make him the perfect candidate for the Super Soldier Program.
+                    </div>
+
+                    <div class="bio-text">
+                        Transformed by Dr. Abraham Erskine's experimental serum, Steve Rogers became the embodiment of human perfection - not just physically, but morally and ethically. Armed with his iconic vibranium shield and enhanced abilities, he became Captain America, a symbol of hope during World War II and beyond.
+                    </div>
+
+                    <div class="bio-text">
+                        After being frozen in ice for nearly 70 years, Captain America was revived to lead the Avengers in the modern era. His natural leadership, tactical brilliance, and unwavering dedication to protecting the innocent make him one of Earth's greatest defenders.
+                    </div>
+                </section>
+
+                <!-- Quote Section -->
+                <div class="quote-section">
+                    I can do this all day. I don't like bullies; I don't care where they're from.
+                </div>
+
+                <!-- Abilities Section -->
+                <section>
+                    <h3 style="color: #2c3e50; margin-bottom: 25px; font-size: 1.6rem;">🏅 Super Soldier Abilities</h3>
+                    <div class="abilities-grid">
+                        <div class="ability-card">
+                            <div class="ability-icon">💪</div>
+                            <div class="ability-title">Enhanced Strength</div>
+                            <div class="ability-desc">Peak human strength allowing him to lift 800+ pounds and perform superhuman feats of physical power.</div>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🏃‍♂️</div>
+                            <div class="ability-title">Superior Speed & Agility</div>
+                            <div class="ability-desc">Enhanced reflexes and speed, capable of running at 30+ mph with perfect coordination.</div>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🛡️</div>
+                            <div class="ability-title">Enhanced Durability</div>
+                            <div class="ability-desc">Highly resistant to injury, disease, fatigue, and aging effects due to the super soldier serum.</div>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🧠</div>
+                            <div class="ability-title">Tactical Genius</div>
+                            <div class="ability-desc">Natural leader with exceptional strategic thinking and battlefield awareness.</div>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">🎯</div>
+                            <div class="ability-title">Shield Mastery</div>
+                            <div class="ability-desc">Incredible precision and skill with his vibranium shield, using it both defensively and offensively.</div>
+                        </div>
+                        <div class="ability-card">
+                            <div class="ability-icon">❤️</div>
+                            <div class="ability-title">Moral Leadership</div>
+                            <div class="ability-desc">Unwavering moral compass that inspires others and guides his decision-making in any situation.</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="hero-image">
+                    <div>Captain America<br>In Action</div>
+                </div>
+
+                <div class="timeline">
+                    <h3>Key Timeline</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1918</div>
+                        <div class="timeline-event">Born in Brooklyn, New York</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1943</div>
+                        <div class="timeline-event">Joins Super Soldier Program</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1945</div>
+                        <div class="timeline-event">Crashes into Arctic ice</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2011</div>
+                        <div class="timeline-event">Awakens in modern era</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-event">Joins the Avengers Initiative</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-event">Final battle against Thanos</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>

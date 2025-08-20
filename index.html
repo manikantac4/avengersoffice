@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avengers Initiative - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #1976d2;
+            border: 3px solid #e1f5fe;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-image:hover {
+            background: linear-gradient(45deg, #bbdefb, #90caf9);
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #f3e5f5, #e1bee7);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #f8bbd9;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #e1bee7, #ce93d8);
+        }
+
+        .team-list {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .team-list h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .team-list ol {
+            padding-left: 25px;
+        }
+
+        .team-list li {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .powers-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .powers-list li {
+            background: #e8f5e8;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        aside {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+
+        .highlight::first-line {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .special-text::before {
+            content: "🦸 ";
+        }
+
+        .special-text::after {
+            content: " 🦸";
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            text-align: center;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🦸 AVENGERS INITIATIVE 🦸</h1>
+            <nav>
+                <ul>
+                    <li><a href="signup.html">Join The Team</a></li>
+                    <li><a href="login.html">Member Login</a></li>
+                    <li><a href="ironmandashboard.html">Iron Man</a></li>
+                    <li><a href="thordashboard.html">Thor</a></li>
+                    <li><a href="captainamericadashboard.html">Captain America</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <article>
+                <h2 class="special-text">Welcome to the Avengers Initiative</h2>
+                <p class="intro-text highlight">"There was an idea to bring together a group of remarkable people, so when we needed them, they could fight the battles that we never could."</p>
+                
+                <p>The Avengers Initiative represents the pinnacle of heroism and teamwork. Founded by S.H.I.E.L.D., this program brings together Earth's Mightiest Heroes to protect the world from threats too big for any one hero to handle alone.</p>
+                
+                <p>From billionaire genius Tony Stark in his Iron Man armor, to the mighty Thor from Asgard, to the First Avenger Steve Rogers - each member brings unique abilities and perspectives to create an unstoppable force for good.</p>
+            </article>
+        </section>
+
+        <section>
+            <h2>Meet Our Heroes</h2>
+            <div class="hero-gallery">
+                <div class="hero-card">
+                    <a href="ironmandashboard.html">
+                        <div class="hero-image">
+                            [Iron Man Image]<br>Click to Enter
+                        </div>
+                    </a>
+                    <h3>Iron Man</h3>
+                    <p>Genius, billionaire, playboy, philanthropist. Tony Stark's cutting-edge technology and brilliant mind make him a formidable force.</p>
+                </div>
+                
+                <div class="hero-card">
+                    <a href="thordashboard.html">
+                        <div class="hero-image">
+                            [Thor Image]<br>Click to Enter
+                        </div>
+                    </a>
+                    <h3>Thor</h3>
+                    <p>The God of Thunder from Asgard wields the mighty hammer Mjolnir and commands the power of lightning itself.</p>
+                </div>
+                
+                <div class="hero-card">
+                    <a href="captainamericadashboard.html">
+                        <div class="hero-image">
+                            [Captain America Image]<br>Click to Enter
+                        </div>
+                    </a>
+                    <h3>Captain America</h3>
+                    <p>The First Avenger, a super-soldier from World War II who embodies courage, honor, and unwavering determination.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-list">
+            <h3>Core Avengers Team Members</h3>
+            <ol>
+                <li><strong>Tony Stark / Iron Man</strong> - Technology and Engineering Specialist</li>
+                <li><strong>Steve Rogers / Captain America</strong> - Team Leader and Strategic Commander</li>
+                <li><strong>Thor Odinson</strong> - Asgardian Prince and God of Thunder</li>
+                <li><strong>Bruce Banner / Hulk</strong> - Scientist and Incredible Strength</li>
+                <li><strong>Natasha Romanoff / Black Widow</strong> - Master Spy and Assassin</li>
+                <li><strong>Clint Barton / Hawkeye</strong> - Master Archer and Marksman</li>
+            </ol>
+        </section>
+
+        <section class="powers-list">
+            <h2>Collective Powers & Abilities</h2>
+            <ul>
+                <li><strong>Advanced Technology:</strong> Cutting-edge armor, weapons, and gadgets</li>
+                <li><strong>Superhuman Strength:</strong> Enhanced physical capabilities beyond human limits</li>
+                <li><strong>Tactical Expertise:</strong> Military strategy and combat experience</li>
+                <li><strong>Mystical Powers:</strong> Magic and otherworldly abilities</li>
+                <li><strong>Scientific Knowledge:</strong> Expertise in various fields of science</li>
+                <li><strong>Teamwork:</strong> Unmatched coordination and unity in battle</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Team Galleries</h2>
+            <p>Explore our collection of memorable moments:</p>
+            <div class="thumbnail-gallery">
+                <a href="gallery1.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 1]</div>
+                </a>
+                <a href="gallery 2.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 2]</div>
+                </a>
+                <a href="gallery 3.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 3]</div>
+                </a>
+                <a href="gallery 4.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 4]</div>
+                </a>
+                <a href="gallery 5.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 5]</div>
+                </a>
+                <a href="gallery6.jpg" target="_blank">
+                    <div class="thumbnail">[Poster 6]</div>
+                </a>
+            </div>
+        </section>
+
+        <aside>
+            <h3>📢 Latest News</h3>
+            <p><strong>Recruitment Open:</strong> The Avengers Initiative is seeking new members! Do you have what it takes to join Earth's Mightiest Heroes?</p>
+            <p><strong>Training Program:</strong> New specialized training modules available for all skill levels.</p>
+            <p><strong>Team Updates:</strong> Recent missions have been successfully completed with zero civilian casualties.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Avengers Initiative | S.H.I.E.L.D. | Protecting Earth Since 2008</p>
+            <p>🌍 Earth's Mightiest Heroes 🌍</p>
+        </div>
+    </footer>
+</body>
+</html>

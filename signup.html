@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Avengers - Signup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .form-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 15px;
+        }
+
+        td {
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        label {
+            font-weight: bold;
+            color: #495057;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], 
+        input[type="number"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, 
+        input[type="password"]:focus, input[type="number"]:focus, 
+        input[type="date"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover, .checkbox-item:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .reset-btn {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: linear-gradient(45deg, #e084f0, #f04757);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .nav-back {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-back a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-back a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Box model demonstration */
+        .demo-box {
+            margin: 20px 0;
+            padding: 15px;
+            border: 3px solid #667eea;
+            background: #f8f9ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-back">
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+        <h1>🦸 Join the Avengers Initiative 🦸</h1>
+        <p class="subtitle">Become Part of Earth's Mightiest Heroes</p>
+
+        <div class="form-container">
+            <form action="#" method="POST">
+                <table>
+                    <tr>
+                        <td colspan="2">
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td style="width: 30%;">
+                            <label for="username">Username <span class="required">*</span></label>
+                        </td>
+                        <td>
+                            <input type="text" id="username" name="username" required 
+                                   placeholder="Choose your hero codename">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="fullname">Full Name <span class="required">*</span></label>
+                        </td>
+                        <td>
+                            <input type="text" id="fullname" name="fullname" required 
+                                   placeholder="Your real identity">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="email">Email Address <span class="required">*</span></label>
+                        </td>
+                        <td>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="your.hero@avengers.com">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="password">Password <span class="required">*</span></label>
+                        </td>
+                        <td>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="Create a strong password">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="mobile">Mobile Number</label>
+                        </td>
+                        <td>
+                            <input type="number" id="mobile" name="mobile" 
+                                   placeholder="Emergency contact number">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="dob">Date of Birth</label>
+                        </td>
+                        <td>
+                            <input type="date" id="dob" name="dob">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2">
+                            <div class="form-section">
+                                <h3>Hero Profile</h3>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label>Gender</label>
+                        </td>
+                        <td>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="male" name="gender" value="male">
+                                    <label for="male">Male</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="female" name="gender" value="female">
+                                    <label for="female">Female</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="other" name="gender" value="other">
+                                    <label for="other">Other</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label>Superpowers & Skills</label>
+                        </td>
+                        <td>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="leadership" name="skills[]" value="leadership">
+                                    <label for="leadership">Leadership</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="strength" name="skills[]" value="strength">
+                                    <label for="strength">Super Strength</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="speed" name="skills[]" value="speed">
+                                    <label for="speed">Super Speed</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="intelligence" name="skills[]" value="intelligence">
+                                    <label for="intelligence">Genius Intelligence</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="technology" name="skills[]" value="technology">
+                                    <label for="technology">Advanced Technology</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="magic" name="skills[]" value="magic">
+                                    <label for="magic">Mystical Powers</label>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="favorite-avenger">Favorite Avenger</label>
+                        </td>
+                        <td>
+                            <select id="favorite-avenger" name="favorite-avenger">
+                                <option value="">Select your inspiration</option>
+                                <option value="iron-man">Iron Man - Tony Stark</option>
+                                <option value="captain-america">Captain America - Steve Rogers</option>
+                                <option value="thor">Thor - God of Thunder</option>
+                                <option value="hulk">Hulk - Bruce Banner</option>
+                                <option value="black-widow">Black Widow - Natasha Romanoff</option>
+                                <option value="hawkeye">Hawkeye - Clint Barton</option>
+                                <option value="scarlet-witch">Scarlet Witch - Wanda Maximoff</option>
+                                <option value="falcon">Falcon - Sam Wilson</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="motivation">Why do you love the Avengers?</label>
+                        </td>
+                        <td>
+                            <textarea id="motivation" name="motivation" 
+                                      placeholder="Tell us what inspires you about Earth's Mightiest Heroes and why you want to join our cause..."></textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2">
+                            <div class="demo-box">
+                                <strong>Box Model Example:</strong> This box demonstrates margin (20px 0), 
+                                padding (15px), border (3px solid), and background color properties.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2">
+                            <div class="button-group">
+                                <button type="submit" class="submit-btn">🚀 Join the Team</button>
+                                <button type="reset" class="reset-btn">🔄 Reset Form</button>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p style="color: #666;">Already a member? <a href="login.html" style="color: #667eea;">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>
